@@ -46,7 +46,10 @@ def scientific_calculator():
 
             elif choice == '5':
                 a = float(input("Enter number: "))
-                print("Result:", math.sqrt(a))
+                if a < 0:
+                    print("Square root of a negative number is not defined!")
+                else:
+                    print("Result:", math.sqrt(a))
 
             elif choice == '6':
                 a = float(input("Enter base: "))
@@ -70,7 +73,10 @@ def scientific_calculator():
 
             elif choice == '10':
                 a = float(input("Enter number: "))
-                print("Result:", math.log10(a))
+                if a <= 0:
+                    print("Logarithm is defined only for positive numbers!")
+                else:
+                    print("Result:", math.log10(a))
 
             elif choice == '11':
                 a = int(input("Enter a non-negative integer: "))
@@ -89,7 +95,7 @@ def scientific_calculator():
         except ValueError:
             print("Please enter a valid number.")
 
-        except (ValueError, OverflowError):
-            print("Invalid mathematical operation.")
+        except OverflowError:
+            print("Number too large!")
 
 scientific_calculator()
